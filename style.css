@@ -1,0 +1,327 @@
+*, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background-color: #fafafa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+
+    .site-header,
+    main,
+    .site-footer {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .site-header {
+      padding: 48px 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .site-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .site-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .view-toggle {
+      display: flex;
+      gap: 8px;
+    }
+
+    .view-btn {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #555;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .view-btn:hover {
+      border-color: #999;
+    }
+
+    .view-btn.is-active {
+      background: #333;
+      color: #fff;
+      border-color: #333;
+    }
+
+    /* タグフィルターバー */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      border: 1px solid #e0e0e0;
+      background: #fff;
+      color: #555;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #999;
+      color: #222;
+    }
+
+    .filter-btn.is-active {
+      background: #333;
+      color: #fff;
+      border-color: #333;
+    }
+
+    /* グリッドレイアウト */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .gallery-grid.is-masonry {
+      align-items: start;
+    }
+
+    .gallery-item {
+      margin: 0;
+      animation: itemFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes itemFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .thumb-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: #eee;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 4px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .gallery-grid.is-masonry .thumb-btn {
+      aspect-ratio: auto;
+    }
+
+    .thumb-btn img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .gallery-grid.is-masonry .thumb-btn img {
+      height: auto;
+    }
+
+    .thumb-btn:hover img {
+      transform: scale(1.03);
+      opacity: 0.92;
+    }
+
+    .series-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+
+    /* もっと見るボタン */
+    .load-more-wrap {
+      margin-top: 36px;
+      text-align: center;
+    }
+
+    .load-more-btn {
+      padding: 10px 32px;
+      font-size: 0.9rem;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: #333;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .load-more-btn:hover {
+      border-color: #333;
+      background: #333;
+      color: #fff;
+    }
+
+    .load-more-btn[hidden] {
+      display: none;
+    }
+
+    .site-footer {
+      padding: 48px 0 32px;
+      text-align: center;
+      color: #888;
+    }
+
+    /* ライトボックス（ふわっとアニメーション＋縦スクロール対応） */
+    .lightbox {
+      padding: 0;
+      border: none;
+      background: transparent;
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      max-height: 100vh;
+      overflow-y: auto;
+      opacity: 0;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+    }
+
+    .lightbox::backdrop {
+      background: rgba(15, 15, 15, 0.88);
+      opacity: 0;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lightbox.is-open::backdrop {
+      opacity: 1;
+    }
+
+    .lightbox-scroll-area {
+      min-height: 100vh;
+      padding: 56px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lightbox.is-open .lightbox-scroll-area {
+      transform: translateY(0) scale(1);
+    }
+
+    .close-btn {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lightbox-images {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+      pointer-events: none;
+    }
+
+    .lightbox-images img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 2px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .lightbox-meta {
+      margin-top: 20px;
+      text-align: center;
+      color: #fff;
+      max-width: 680px;
+    }
+
+    .lightbox-title {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .lightbox-note {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      color: #ccc;
+    }
+
+    .lightbox-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .lightbox-tag {
+      font-size: 0.75rem;
+      color: #ddd;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
