@@ -166,5 +166,72 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
       }
     });
 
+const stage = document.getElementById('stage');
+  const BIRD_COUNT = 5;
+  const BASE_BOTTOM = 40;
+
+  const CHIDORI_SVG = `
+    <svg class="chidori" viewBox="0 0 100 100">
+      <path fill-rule="evenodd" d="
+        M 4,35
+        C 10,31 12,24 19,18
+        C 27,11 36,12 45,11
+        C 56,9 72,2 87,13
+        C 82,19 77,24 78,31
+        C 79,38 84,46 80,55
+        C 76,65 65,71 55,75
+        C 46,79 42,84 41,92
+        C 31,91 24,82 21,70
+        C 18,57 19,40 4,35 Z
+        M 23,23 A 4.2,4.2 0 1,0 23,31.4 A 4.2,4.2 0 1,0 23,23 Z
+        M 69,39 C 75,49 69,63 54,64 C 65,61 70,50 69,39 Z
+      "/>
+    </svg>
+  `;
+
+  for (let i = 0; i < BIRD_COUNT; i++) {
+    const wrap = document.createElement('div');
+    wrap.classList.add('chidori-wrap');
+    wrap.innerHTML = `<div class="chidori-flip">${CHIDORI_SVG}</div>`;
+    stage.appendChild(wrap);
+
+    const flipBox = wrap.querySelector('.chidori-flip');
+    let currentX = Math.random() * (window.innerWidth - 50);
+    const perchY = window.innerHeight - BASE_BOTTOM - 38;
+    const minY = window.innerHeight * 0.67; // 画面下3分の1の上限ライン
+
+    // 初期位置も下部エリア内に配置
+    wrap.style.transform = `translate(${currentX}px, ${minY}px)`;
+
+    const move = () => {
+      const willPerch = Math.random() > 0.35; // 65%の確率で下部ラインに止まる
+      
+      // 1回の移動距離を現在位置から±250px以内に制限（画面端はみ出し防止付き）
+      const deltaX = (Math.random() - 0.5) * 500;
+      const nextX = Math.max(10, Math.min(window.innerWidth - 54, currentX + deltaX));
+      
+      // 飛ぶ場合も画面下3分の1（minY 〜 perchY - 20px）の範囲内に収める
+      const nextY = willPerch 
+        ? perchY 
+        : minY + Math.random() * Math.max(20, (perchY - minY - 20));
+
+      const dir = nextX < currentX ? 1 : -1;
+      flipBox.style.transform = `scaleX(${dir})`;
+      currentX = nextX;
+
+      wrap.classList.remove('is-perched');
+      wrap.style.transform = `translate(${nextX}px, ${nextY}px)`;
+
+      setTimeout(() => {
+        if (willPerch) wrap.classList.add('is-perched');
+      }, 4500);
+
+      // 次の移動までの待機時間（5.5〜9.5秒）
+      setTimeout(move, 5500 + Math.random() * 4000);
+    };
+
+    setTimeout(move, i * 1600);
+  }
+
     initGallery();
     

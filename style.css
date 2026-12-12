@@ -9,6 +9,9 @@
       background-color: #fafafa;
       color: #333;
       line-height: 1.6;
+      min-height: 100vh;
+      min-height: 100dvh; /* スマホのアドレスバー表示/非表示にも対応 */
+      overflow-x: hidden;
     }
 
     img {
@@ -347,3 +350,60 @@
       padding: 2px 10px;
       border-radius: 999px;
     }
+    
+    /* 背景レイヤーと止まり木（電線） */
+
+  .bg-birds {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* 画面下部の止まりライン（下端から40pxの位置に固定） */
+  .perch-base {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(206, 212, 218, 0.25);
+  }
+
+  /* 外側：移動時間を4.5sにしてゆっくり滑らかに動かす */
+  .chidori-wrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    transition: transform 4.5s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* 内側：左右の向き切り替え（アニメーションなし） */
+  .chidori-flip {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 千鳥本体 */
+  .chidori {
+    width: 100%;
+    height: 100%;
+    fill: #aaaca4;
+    opacity: 1;
+    transform-origin: 50% 50%;
+    animation: bobbing 0.5s ease-in-out infinite alternate;
+    transition: transform 0.4s ease-out;
+  }
+
+  /* 停止時は体を起こして脚が下のラインに接地するように傾ける */
+  .chidori-wrap.is-perched .chidori {
+    animation: none;
+    transform: rotate(-32deg) translateY(5px);
+  }
+
+  @keyframes bobbing {
+    from { transform: translateY(-2px) rotate(-3deg); }
+    to   { transform: translateY(2px) rotate(4deg); }
+  }
