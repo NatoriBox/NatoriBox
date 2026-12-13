@@ -28,7 +28,7 @@
   <div class="wire"></div>
 </div>
   <header class="site-header">
-    <div>
+    <div class="site-header-inner">
       <div class="header-ttl">
         <h1>鳥屋敷</h1>
         <ul class="header-nav">
@@ -42,7 +42,8 @@
             <a href="profile.html">            
               <svg class="icon" aria-hidden="true">
                 <use href="/parts/iconset.svg#icon-ic-me"></use>
-              </svg>紹介
+              </svg>
+              紹介
             </a>
           </li>
           <li>
@@ -55,17 +56,15 @@
         </ul>
       </div>
       <p class="site-desc">なとりはこです。まだ建設中だよ。</p>
-    </div>
-    <div>
-    </div>
-    <div class="header-actions">
-      <button type="button" id="shuffle-btn" class="action-btn">シャッフル</button>
-      <button type="button" id="reset-order-btn" class="action-btn" disabled>元の順</button>
+      <nav class="filter-bar" id="filter-bar" aria-label="ジャンルフィルター"></nav>
     </div>
   </header>
 
   <main>
-    <nav class="filter-bar" id="filter-bar" aria-label="ジャンルフィルター"></nav>
+      <div class="header-actions">
+        <button type="button" id="shuffle-btn" class="action-btn">（（ シャッフル ））</button>
+        <button type="button" id="reset-order-btn" class="action-btn" disabled>元に戻す</button>
+      </div>
     <ul class="gallery-grid" id="gallery"></ul>
     <div class="load-more-wrap">
       <button type="button" id="load-more-btn" class="load-more-btn" hidden>もっと見る</button>
