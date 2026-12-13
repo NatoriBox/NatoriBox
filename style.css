@@ -468,8 +468,9 @@
 
   /* 背景レイヤー */
 
-  .bg-birds {
+  .bg-crows {
     position: fixed;
+    width: 100%;
     inset: 0;
     pointer-events: none;
     z-index: 50;

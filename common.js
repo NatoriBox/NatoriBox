@@ -194,7 +194,7 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
     });
 
   const stage = document.getElementById('stage');
-  const BIRD_COUNT = 20;
+  const BIRD_COUNT = 4;
   const BASE_BOTTOM = 40;
 
   const CHIDORI_SVG = `
