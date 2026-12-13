@@ -6,6 +6,8 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
     const gallery = document.getElementById('gallery');
     const filterBar = document.getElementById('filter-bar');
     const loadMoreBtn = document.getElementById('load-more-btn');
+    const shuffleBtn = document.getElementById('shuffle-btn');
+    const resetOrderBtn = document.getElementById('reset-order-btn')
     const lightbox = document.getElementById('lightbox');
     const lightboxScrollArea = document.getElementById('lightbox-scroll-area');
     const lightboxImages = document.getElementById('lightbox-images');
@@ -19,6 +21,15 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
       return String(str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+    // Fisher-Yates アルゴリズムによる配列のランダムシャッフル
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
     }
 
     // 1. works.json の読み込みと初期化
@@ -49,19 +60,28 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
       filterBar.innerHTML = html;
     }
 
-    // 3. タグ絞り込み
-    function applyFilter(tag) {
+    // 絞り込みと並び順の適用
+    function applyFilter(tag, keepShuffle = false) {
+      currentTag = tag;
       renderedCount = 0;
       gallery.innerHTML = '';
 
-      filteredWorks = (tag === 'all')
-        ? allWorks
+      const baseList = (tag === 'all')
+        ? [...allWorks]
         : allWorks.filter(w => (w.tags || []).includes(tag));
 
+      if (keepShuffle) {
+        filteredWorks = shuffleArray(baseList);
+        isShuffled = true;
+      } else {
+        filteredWorks = baseList;
+        isShuffled = false;
+      }
+
+      resetOrderBtn.disabled = !isShuffled;
       renderNextBatch();
     }
-
-    // 4. 指定件数ずつ段階描画
+// 段階描画
     function renderNextBatch() {
       const slice = filteredWorks.slice(renderedCount, renderedCount + PAGE_SIZE);
       const fragment = document.createDocumentFragment();
@@ -91,20 +111,36 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
 
       loadMoreBtn.hidden = renderedCount >= filteredWorks.length;
     }
+// シャッフルボタン
+    shuffleBtn.addEventListener('click', () => {
+      if (filteredWorks.length <= 1) return;
+      filteredWorks = shuffleArray(filteredWorks);
+      renderedCount = 0;
+      gallery.innerHTML = '';
+      isShuffled = true;
+      resetOrderBtn.disabled = false;
+      renderNextBatch();
+    });
 
-    // タグボタンのクリック
+    // 元の順に戻すボタン
+    resetOrderBtn.addEventListener('click', () => {
+      if (!isShuffled) return;
+      applyFilter(currentTag, false);
+    });
+
+    // タグボタン
     filterBar.addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-btn');
       if (!btn) return;
       filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
       btn.classList.add('is-active');
-      applyFilter(btn.dataset.tag);
+      applyFilter(btn.dataset.tag, false);
     });
 
-    // もっと見るボタンのクリック
+    // もっと見るボタン
     loadMoreBtn.addEventListener('click', renderNextBatch);
 
-    // サムネイルクリックでライトボックスを開く
+    // ライトボックス表示
     gallery.addEventListener('click', (e) => {
       const btn = e.target.closest('.thumb-btn');
       if (!btn) return;
@@ -129,7 +165,6 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
       });
     });
 
-    // ライトボックスをふわっと閉じる
     function closeLightbox() {
       lightbox.classList.remove('is-open');
       setTimeout(() => {
@@ -151,22 +186,14 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
       closeLightbox();
     });
 
-    // 表示モード切替（正方形 / 原寸比率）
-    document.querySelectorAll('.view-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        gallery.classList.toggle('is-masonry', btn.dataset.mode === 'masonry');
-      });
-    });
-    // 画像上の右クリックメニューを無効化
+    // 画像上の右クリックメニュー抑止
     document.addEventListener('contextmenu', (e) => {
       if (e.target.tagName === 'IMG') {
         e.preventDefault();
       }
     });
 
-const stage = document.getElementById('stage');
+  const stage = document.getElementById('stage');
   const BIRD_COUNT = 5;
   const BASE_BOTTOM = 40;
 
