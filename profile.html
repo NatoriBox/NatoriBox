@@ -4,7 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>鳥屋敷</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel=“icon” href=“/parts/favicon.ico” type=“image/x-icon”>
+  <link rel="apple-touch-icon" href="/parts/apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" type="image/png" href="/parts/android-touch-icon.png" sizes="192x192">
+  <link rel="stylesheet" href="style.css"><link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic&display=swap" rel="stylesheet">
+
+  <meta property="og:url" content="https://natoribox.leaflower-battleofbanana.workers.dev" />
+  <meta property="og:title" content="鳥屋敷 - なとりはこ" />
+  <meta property="og:description" content="なとりはこです。お絵かきをしています" />
+  <meta property="og:site_name" content="鳥屋敷 - なとりはこ" />
+  <meta property="og:image" content="/parts/img-main.webp" />
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@NatoriBox">
 </head>
 <body>
 <div class="bg-crows" id="stage">
@@ -15,8 +28,24 @@
       <div class="header-ttl">
         <h1>鳥屋敷</h1>
         <ul class="header-nav">
-            <li><a href="/">お絵かき帳</a></li>
-            <li>プロフィール</a></li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="/parts/iconset.svg#icon-ic-image"></use>
+              </svg>
+              <a href="/">お絵かき帳</a>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="/parts/iconset.svg#icon-ic-me"></use>
+              </svg>
+              紹介
+            </li>
+          <li>            
+            <svg class="icon" aria-hidden="true">
+              <use href="/parts/iconset.svg#icon-ic-booth"></use>
+            </svg>
+            <a target="_blank" href="https://11137039.booth.pm">鳥小屋</a>
+          </li>
         </ul>
       </div>
     <div>
@@ -28,7 +57,90 @@
   </header>
 
   <main id="profile">
-    <p>何の情報を載せようかな</p>
+    <section class="sec-h2">
+      <h2>ご連絡</h2>
+      <section class="sec-h3">
+        <h3>SNS</h3>
+        <ul class="contact-list">
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="/parts/iconset.svg#icon-ic-pixiv"></use>
+            </svg>
+            <a href="https://www.pixiv.net/users/11137039" target="_blank">Pixiv</a>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="/parts/iconset.svg#icon-ic-x"></use>
+            </svg>
+            <a href="https://x.com/NatoriBox" target="_blank">
+                X
+            </a>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="/parts/iconset.svg#icon-ic-bsky"></use>
+            </svg>
+            <a href="https://bsky.app/profile/natoribox.bsky.social" target="_blank">Bluesky</a>
+          </li>
+          <li>
+            merci : @sNatoriBox
+          </li>
+          <li>
+            Discord : natoribox
+          </li>
+        </ul>
+      </section>
+      <section class="sec-h3">
+        <h3>コンタクト</h3>
+        <ul class="contact-list">
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="/parts/iconset.svg#icon-ic-form"></use>
+            </svg>
+            <a href="https://forms.gle/x9K4v6VTkAKYZ2pG7" target="_blank">フォーム</a>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="/parts/iconset.svg#icon-is-mash"></use>
+            </svg>
+            <a href="https://marshmallow-qa.com/natoribox" target="_blank">マシュマロ</a>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="/parts/iconset.svg#icon-ic-wave"></use>
+            </svg>
+            <a href="https://wavebox.me/wave/4w4r72hnv0p7g70x/" target="_blank">wavebox</a>
+          </li>
+        </ul>
+      </section>
+    </section>
+    <section class="sec-h2">
+      <h2>自己紹介</h2>
+      <table>
+        <tbody>
+          <tr>
+            <th>名前</th>
+            <td>なとりはこ</td>
+          </tr>
+          <tr>
+            <th>生まれ</th>
+            <td>北国の夏生まれ</td>
+          </tr>
+          <tr>
+            <th>作業環境</th>
+            <td>iPad／Art studio Pros</td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              <svg class="icon" aria-hidden="true">
+              <use href="/parts/iconset.svg#icon-ic-mail"></use>
+            </svg>
+            leaflower.battleofbanana@gmail.com
+          </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
   </main>
 
   <footer class="site-footer">

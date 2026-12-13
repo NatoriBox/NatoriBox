@@ -7,17 +7,29 @@
       padding: 0 20px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
       background-color: #fafafa;
+      background-image: url("/parts/bg-paper.webp");
+      background-size: contain;
       color: #333;
       line-height: 1.6;
       min-height: 100vh;
       min-height: 100dvh; /* スマホのアドレスバー表示/非表示にも対応 */
       overflow-x: hidden;
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-weight: 400;
+      font-style: normal;
     }
 
     img {
       -webkit-user-drag: none;
       -webkit-touch-callout: none;
       user-select: none;
+    }
+    .icon {
+      width: 1.25em;
+      height: 1.25em;
+      fill: currentColor; /* 親要素のテキスト色（color）に自動追従 */
+      margin-right: 0.2em;
+      vertical-align: -0.2em;
     }
 
     .site-header,
@@ -44,8 +56,9 @@
     }
     .header-ttl {
       display: flex;
-      gap :40px;
+      gap :0.5rem 2rem;
       align-items: baseline;
+      flex-wrap: wrap;
     }
     .header-nav {
       display: flex;
@@ -55,18 +68,33 @@
       padding: 0;
       font-size: 0.9rem;
     }
-    .header-nav li a,
-    .header-nav li a:visited {
-      color: #4e9ab1;
-    }
-    .header-nav li a:hover {
+    a,a:visited {
+      color: #737b58;
       text-decoration: none;
+    }
+    li {
+      list-style: none;
+    }
+    a:hover {
+      text-decoration: underline;
     }
     .site-desc {
       margin: 0;
       font-size: 0.9rem;
       color: #666;
     }
+
+    h2 {
+      margin-bottom: 0.3rem;
+      font-size: 2.8rem;
+      font-weight: normal;
+    }
+    h3 {
+      margin: 0;
+      font-size: 1.7rem;
+      font-weight: normal;
+    }
+
 
     .view-toggle {
       display: flex;
@@ -350,14 +378,42 @@
       padding: 2px 10px;
       border-radius: 999px;
     }
-    
+
+    #profile section.sec-h2 {
+      margin-bottom: 80px;
+    }
+    #profile section.sec-h2:last-child {
+      margin-bottom: 0;
+    }
+    #profile section.sec-h3 {
+      margin-bottom: 20px;
+    }
+    #profile ul.contact-list {
+      margin: 5px 0 0;
+      padding: 0 0 0 1rem;
+      font-size: 1.2rem;
+    }
+    #profile ul.contact-list li {
+      margin-bottom: 10px;
+    }
+    #profile ul.contact-list li  a {
+      display: inline-block;
+      min-width: 120px;
+    }
+    #profile table th {
+      padding-right: 1.5rem;
+      text-align: left;
+    }
+    #profile table td {
+    }
+
     /* 背景レイヤーと止まり木（電線） */
 
   .bg-birds {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: -1;
+    z-index: 50;
   }
 
   /* 画面下部の止まりライン（下端から40pxの位置に固定） */
