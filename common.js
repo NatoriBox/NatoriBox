@@ -151,7 +151,9 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
         `<img src="${escapeHtml(src)}" alt="${escapeHtml(work.title || '')} (${idx + 1}/${work.images.length})">`
       ).join('');
 
-      lightboxTitle.textContent = work.title || '';
+      const titleText = work.title || 'notitle';
+      lightboxTitle.textContent = titleText;
+      lightboxTitle.classList.toggle('is-notitle', titleText === 'notitle');
       lightboxNote.textContent = work.note || '';
       lightboxNote.hidden = !work.note;
 
