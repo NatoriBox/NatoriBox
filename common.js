@@ -160,8 +160,9 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
       const tags = work.tags || [];
       lightboxTags.innerHTML = tags.map(t => `<span class="lightbox-tag">#${escapeHtml(t)}</span>`).join('');
 
-      lightbox.scrollTop = 0;
       lightbox.showModal();
+      lightbox.scrollTop = 0;
+      lightboxScrollArea.scrollTop = 0;
       requestAnimationFrame(() => {
         lightbox.classList.add('is-open');
       });
@@ -172,6 +173,8 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
       setTimeout(() => {
         lightbox.close();
         lightboxImages.innerHTML = '';
+        lightbox.scrollTop = 0;
+        lightboxScrollArea.scrollTop = 0;
       }, 300);
     }
 
