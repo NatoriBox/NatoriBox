@@ -166,6 +166,14 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
       requestAnimationFrame(() => {
         lightbox.classList.add('is-open');
       });
+      // 集計用
+      if (typeof gtag === 'function') {
+        gtag('event', 'view_work', {
+          work_id: String(work.id || ''),
+          work_title: titleText,
+          work_tags: tags.join(',')
+        });
+      }
     });
 
     function closeLightbox() {
