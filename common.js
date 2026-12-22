@@ -77,11 +77,10 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
         filteredWorks = baseList;
         isShuffled = false;
       }
-
       resetOrderBtn.disabled = !isShuffled;
       renderNextBatch();
     }
-// 段階描画
+    // 段階描画
     function renderNextBatch() {
       const slice = filteredWorks.slice(renderedCount, renderedCount + PAGE_SIZE);
       const fragment = document.createDocumentFragment();
@@ -135,6 +134,13 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
       filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
       btn.classList.add('is-active');
       applyFilter(btn.dataset.tag, false);
+
+      // 集計用
+      if (typeof gtag === 'function') {
+        gtag('event', 'filter_tag', {
+          tag_name: tag
+        });
+      }
     });
 
     // もっと見るボタン
