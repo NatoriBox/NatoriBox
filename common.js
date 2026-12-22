@@ -138,7 +138,7 @@ const PAGE_SIZE = 24; // 1回に読み込む作品数
       // 集計用
       if (typeof gtag === 'function') {
         gtag('event', 'filter_tag', {
-          tag_name: tag
+          tag_name: btn.dataset.tag
         });
       }
     });
