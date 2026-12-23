@@ -31,7 +31,7 @@
   
 </head>
 <body>
-<div class="bg-crows" id="stage">
+<div class="bg-birds" id="stage">
   <div class="wire"></div>
 </div>
   <header class="site-header">
@@ -69,7 +69,7 @@
   </header>
 
   <main>
-      <div class="header-actions">
+      <div class="gallery-actions">
         <button type="button" id="shuffle-btn" class="action-btn">（（ シャッフル ））</button>
         <button type="button" id="reset-order-btn" class="action-btn" disabled>元に戻す</button>
       </div>
@@ -85,6 +85,13 @@
     <svg class="chidori-top" viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M 4,35 C 10,31 12,24 19,18 C 27,11 36,12 45,11 C 56,9 72,2 87,13 C 82,19 77,24 78,31 C 79,38 84,46 80,55 C 76,65 65,71 55,75 C 46,79 42,84 41,92 C 31,91 24,82 21,70 C 18,57 19,40 4,35 Z"/></svg>  </button>
   
   <footer class="site-footer">
+    <p class="share-x-btn">
+      <a href="https://x.com/intent/post?url=https://natoribox.leaflower-battleofbanana.workers.dev/&text=鳥屋敷 - なとりはこ%0a">
+        <svg class="icon" aria-hidden="true">
+          <use href="/parts/iconset.svg#icon-ic-x"></use>
+        </svg>
+      </a>
+    </p>
     <small>&copy; 2026 NatoriBox</small>
   </footer>
 
@@ -97,6 +104,12 @@
         <p class="lightbox-title" id="lightbox-title"></p>
         <p class="lightbox-note" id="lightbox-note"></p>
         <div class="lightbox-tags" id="lightbox-tags"></div>
+      </div>
+      <div class="lightbox-actions">
+        <a id="lightbox-share-x" class="share-x-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="この作品をXで共有">
+          <svg class="icon" aria-hidden="true"><use href="/parts/iconset.svg#icon-ic-x"></use></svg>
+         &nbsp;Xにポスト
+        </a>
       </div>
     </div>
   </dialog>
