@@ -85,13 +85,18 @@
     <svg class="chidori-top" viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><path d="M 4,35 C 10,31 12,24 19,18 C 27,11 36,12 45,11 C 56,9 72,2 87,13 C 82,19 77,24 78,31 C 79,38 84,46 80,55 C 76,65 65,71 55,75 C 46,79 42,84 41,92 C 31,91 24,82 21,70 C 18,57 19,40 4,35 Z"/></svg>  </button>
   
   <footer class="site-footer">
-    <p class="share-x-btn">
-      <a href="https://x.com/intent/post?url=https://natoribox.leaflower-battleofbanana.workers.dev/&text=鳥屋敷 - なとりはこ%0a">
-        <svg class="icon" aria-hidden="true">
-          <use href="/parts/iconset.svg#icon-ic-x"></use>
-        </svg>
-      </a>
-    </p>
+    <div class="share-actions">
+        <a class="share-x-btn" href="https://x.com/intent/post?url=https://natoribox.leaflower-battleofbanana.workers.dev/&text=鳥屋敷 - なとりはこ%0a">
+          <svg class="icon" aria-hidden="true">
+            <use href="/parts/iconset.svg#icon-ic-x"></use>
+          </svg>
+        </a>
+        <a class="share-bsky-btn" href="https://bsky.app/intent/compose?text=鳥屋敷 - なとりはこ%0ahttps://natoribox.leaflower-battleofbanana.workers.dev/">
+          <svg class="icon" aria-hidden="true">
+            <use href="/parts/iconset.svg#icon-ic-bsky"></use>
+          </svg>
+        </a>      
+    </div>
     <small>&copy; 2026 NatoriBox</small>
   </footer>
 
@@ -105,10 +110,14 @@
         <p class="lightbox-note" id="lightbox-note"></p>
         <div class="lightbox-tags" id="lightbox-tags"></div>
       </div>
-      <div class="lightbox-actions">
+      <div class="share-actions">
         <a id="lightbox-share-x" class="share-x-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="この作品をXで共有">
-          <svg class="icon" aria-hidden="true"><use href="/parts/iconset.svg#icon-ic-x"></use></svg>
-         &nbsp;Xにポスト
+          &nbsp;<svg class="icon" aria-hidden="true"><use href="/parts/iconset.svg#icon-ic-x"></use></svg>
+         &nbsp;Xにポスト&nbsp;
+        </a>
+        <a id="lightbox-share-bsky" class="share-bsky-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="この作品をBlueskyで共有">
+          &nbsp;<svg class="icon" aria-hidden="true"><use href="/parts/iconset.svg#icon-ic-bsky"></use></svg>
+         &nbsp;Blueskyにポスト&nbsp;
         </a>
       </div>
     </div>

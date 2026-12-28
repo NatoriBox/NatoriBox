@@ -17,6 +17,7 @@ const lightboxNote = document.getElementById('lightbox-note');
 const lightboxTags = document.getElementById('lightbox-tags');
 const closeBtn = document.getElementById('close-btn');
 const shareXBtn = document.getElementById('lightbox-share-x');
+const shareBskyBtn = document.getElementById('lightbox-share-bsky');
 
 // XSS対策用エスケープ
 function escapeHtml(str = '') {
@@ -172,10 +173,15 @@ function openLightbox(work) {
   const intentParams = new URLSearchParams({ url: shareUrl });
   if (shareText) intentParams.set('text', shareText);
   shareXBtn.href = `https://twitter.com/intent/tweet?${intentParams.toString()}`;
-
-  // 共有ボタンのGA4計測用データ属性をセット
   shareXBtn.dataset.workId = workId;
   shareXBtn.dataset.workTitle = titleText;
+
+  // bluesky共有リンクの生成（?work=作品ID を付与）
+  const bskyText = shareText ? `${shareText}\n${shareUrl}` : shareUrl;
+  shareBskyBtn.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(bskyText)}`;
+  shareBskyBtn.dataset.workId = workId;
+  shareBskyBtn.dataset.workTitle = titleText;
+
 
   // アドレスバーのURLも ?work=xxx に更新（リロードやコピペでも開けるように）
   history.replaceState(null, '', `?work=${encodeURIComponent(workId)}`);
@@ -208,6 +214,14 @@ shareXBtn.addEventListener('click', () => {
     gtag('event', 'share_x', {
       work_id: shareXBtn.dataset.workId || '',
       work_title: shareXBtn.dataset.workTitle || 'notitle'
+    });
+  }
+});
+shareBskyBtn.addEventListener('click', () => {
+  if (typeof gtag === 'function') {
+    gtag('event', 'share_bsky', {
+      work_id: shareBskyBtn.dataset.workId || '',
+      work_title: shareBskyBtn.dataset.workTitle || 'notitle'
     });
   }
 });

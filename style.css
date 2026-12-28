@@ -413,9 +413,15 @@ main#profile {
   color: #755e58;
 }
 /* share */
-.share-x-btn {
-  display: inline-block;
-  margin:30px 0 16px;
+.share-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px 10px;
+  margin: 30px auto 14px;
+}
+.share-x-btn,
+.share-bsky-btn {
   padding: 10px;
   color: #fff;
   font-size: 14px;
@@ -424,14 +430,17 @@ main#profile {
   border-radius: 50px;
   transition: .2s;
 }
-.share-x-btn:visited {
+.share-x-btn:visited,
+.share-bsky-btn:visited {
   color: #fff;
 }
-.share-x-btn .icon {
+.share-x-btn .icon,
+.share-bsky-btn .icon {
   fill: #fff;
   margin-right: 0em;
 }
-.share-x-btn:hover {
+.share-x-btn:hover,
+.share-bsky-btn:hover {
   background-color: #DE5536;
   transform: translateY(-1px);
   text-decoration: none;
